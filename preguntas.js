@@ -1,25 +1,3 @@
-// Este archivo vive en el SERVIDOR: los jugadores nunca reciben la respuesta correcta.
-//
-// Cada pregunta tiene:
-//   categoria: "Sara", "Comunidad", "Clips", "Stream" o "Risas" (se muestra arriba de la pregunta)
-//   q:         el texto de la pregunta
-//   opciones:  las 4 respuestas posibles
-//   correcta:  el número de la opción correcta, empezando desde 0
-//              (0 = primera, 1 = segunda, 2 = tercera, 3 = cuarta)
-//   video:     (opcional) ruta de un clip dentro de la carpeta "clips", ej: "clips/susto1.mp4" (el archivo va en public/clips/)
-//
-// Las opciones se mezclan solas al jugar, así que el orden acá no importa.
-
-// PLANTILLA para agregar una pregunta nueva (copiala dentro de su isla, entre las demás):
-//
-//   {
-//     categoria: "Sara",
-//     q: "¿Escribí acá la pregunta?",
-//     opciones: ["Correcta", "Incorrecta", "Incorrecta", "Incorrecta"],
-//     correcta: 0, // número de la opción correcta (0 = primera, 1 = segunda...)
-//   },
-//
-// El comentario que va después de "correcta" (→ ...) es solo una ayuda para leer: si cambiás la respuesta, cambialo también.
 
 module.exports = [
 
