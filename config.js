@@ -23,7 +23,7 @@ module.exports = {
   // bonus: true = isla extra: se desbloquea al completar las demás y NO cuenta para el porcentaje.
   islas: [
     { id: "Sara",      emoji: "🦊", nombre: "Isla de Sara",       descripcion: "Gustos, datos y manías de Sara_Lynx" },
-    { id: "Comunidad", emoji: "🏴‍☠️", nombre: "Isla Nakamas",       descripcion: "Toda la tripulación" },
+    { id: "Comunidad", emoji: "🏴‍☠️", nombre: "Isla Nakamas",       descripcion: "Lyri, Senna, Var y toda la tripulación" },
     { id: "Clips",     emoji: "🎬", nombre: "Isla de los Sustos", descripcion: "Mirá el clip y adiviná el juego" },
     { id: "Stream",    emoji: "📺", nombre: "Isla del Stream",    descripcion: "Todo lo que pasó en el canal" },
     { id: "Risas",     emoji: "🌍", nombre: "Isla de las Risas",  descripcion: "Vivamos los momento mas gracioso de los streams", bonus: true, galeria: true }
