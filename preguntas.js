@@ -283,15 +283,16 @@ module.exports = [
   categoria: "Clips",
   q: "¿De qué juego es este susto?",
   video: "clips/sustos/Can_I_Come_io.mp4",
-  opciones: ["Can I Come io", "Resident Evil", "Outlast", "Lethal Company"],
-  correcta: 0, // → Can I Come io
+  opciones: ["Can I Come In?", "Fears to Fathom", "The Convenience Store", "From The Darkness"],
+  correcta: 0, // → Can I Come In?
 },
 
+// FÁCIL 1
 {
   categoria: "Clips",
   q: "¿De qué juego es este momento?",
   video: "clips/sustos/Madison.mp4",
-  opciones: ["Phasmophobia", "MADiSON", "Dead by Daylight", "Content Warning"],
+  opciones: ["Dead by Daylight", "MADiSON", "Little Nightmares", "Content Warning"],
   correcta: 1, // → MADiSON
 },
 
@@ -299,15 +300,15 @@ module.exports = [
   categoria: "Clips",
   q: "¿De qué juego es este susto?",
   video: "clips/sustos/Paroxysm1.mp4",
-  opciones: ["Paroxysm", "Outlast", "Five Nights at Freddy's", "Amnesia"],
-  correcta: 0, // → Paroxysm
+  opciones: ["[REC] Paroxysm", "The Backrooms 1998", "Paranormal Tales", "Don't Scream"],
+  correcta: 0, // → [REC] Paroxysm
 },
 
 {
   categoria: "Clips",
   q: "¿De qué juego es este momento?",
   video: "clips/sustos/Paroxysm2.mp4",
-  opciones: ["Resident Evil", "Lethal Company", "Paroxysm", "Dark Souls"],
+  opciones: ["Outlast", "The Complex: Found Footage", " Paroxysm", "Chilla's Art: Night Security"],
   correcta: 2, // → Paroxysm
 },
 
@@ -315,17 +316,19 @@ module.exports = [
   categoria: "Clips",
   q: "¿De qué juego es este susto?",
   video: "clips/sustos/Silent_Still1.mp4",
-  opciones: ["Silent Hill", "Silent Still", "Layers of Fear", "Little Nightmares"],
+  opciones: ["Suite 776", "Silent Still", "Luto", "Locked Up"],
   correcta: 1, // → Silent Still
 },
 
+// FÁCIL 2
 {
   categoria: "Clips",
   q: "¿De qué juego es este momento?",
   video: "clips/sustos/Silent_Still2.mp4",
-  opciones: ["Silent Still", "Alan Wake", "Outlast", "The Mortuary Assistant"],
+  opciones: ["Silent Still", "Five Nights at Freddy's", "Alan Wake", "Lethal Company"],
   correcta: 0, // → Silent Still
 },
+
 
   // ===== SOBRE EL STREAM =====
   {
