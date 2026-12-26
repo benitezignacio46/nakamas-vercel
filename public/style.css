@@ -342,17 +342,19 @@ button { touch-action: manipulation; min-height: 44px; }
   .acciones { flex-wrap: nowrap; }
 }
 
-/* Mientras se responde o se miran clips, la cabecera ocupa menos para que quepa el video y las opciones */
-.wrap:has(#quiz:not(.hidden)) .cabecera,
-.wrap:has(#galeria:not(.hidden)) .cabecera { margin-bottom: 14px; }
-.wrap:has(#quiz:not(.hidden)) .cuenta,
-.wrap:has(#quiz:not(.hidden)) .sub,
-.wrap:has(#quiz:not(.hidden)) .ano,
-.wrap:has(#galeria:not(.hidden)) .cuenta,
-.wrap:has(#galeria:not(.hidden)) .sub,
-.wrap:has(#galeria:not(.hidden)) .ano { display: none; }
-.wrap:has(#quiz:not(.hidden)) h1,
-.wrap:has(#galeria:not(.hidden)) h1 { font-size: 2.2rem; margin: 0; }
+@media (max-width: 480px) {
+  /* Mientras se responde o se miran clips, la cabecera ocupa menos para que quepa el video y las opciones */
+  .wrap:has(#quiz:not(.hidden)) .cabecera,
+  .wrap:has(#galeria:not(.hidden)) .cabecera { margin-bottom: 14px; }
+  .wrap:has(#quiz:not(.hidden)) .cuenta,
+  .wrap:has(#quiz:not(.hidden)) .sub,
+  .wrap:has(#quiz:not(.hidden)) .ano,
+  .wrap:has(#galeria:not(.hidden)) .cuenta,
+  .wrap:has(#galeria:not(.hidden)) .sub,
+  .wrap:has(#galeria:not(.hidden)) .ano { display: none; }
+  .wrap:has(#quiz:not(.hidden)) h1,
+  .wrap:has(#galeria:not(.hidden)) h1 { font-size: 2.2rem; margin: 0; }
+}
 
 /* Celular acostado: el video no puede ocupar toda la pantalla */
 @media (max-height: 480px) and (orientation: landscape) {
