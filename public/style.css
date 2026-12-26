@@ -300,3 +300,68 @@ button.chico { padding: 7px 14px; font-size: .85rem; }
 .sombrero-barra { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin: 14px 0 6px; }
 .sombrero-btn { background: linear-gradient(180deg, var(--oro), var(--oro2)); color: #4a2f00; box-shadow: 0 3px 0 #8a5d00; }
 .sombrero-total { font-size: .85rem; color: var(--tinta2); font-weight: 600; }
+
+/* Adaptación a pantallas pequeñas, tabletas y escritorio */
+.wrap { width: 100%; }
+.papel, section, .isla > *, .rank-fila > * { min-width: 0; }
+.papel { overflow-wrap: anywhere; }
+.islas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.isla { min-width: 0; }
+.isla .ico { flex-shrink: 0; }
+.rank-fila { grid-template-columns: 2.4rem minmax(0, 1fr) auto; }
+.rank-nom { white-space: normal; overflow-wrap: anywhere; }
+.admin-fila { grid-template-columns: minmax(0, 1fr) auto; }
+.clip { display: block; max-width: 100%; object-fit: contain; }
+input[type=password] {
+  width: 100%; padding: 12px; border-radius: 10px;
+  border: 2px solid #8a5a2b; background: #fff9e8;
+  color: var(--tinta); font: inherit; margin: 0 0 10px;
+}
+button { max-width: 100%; }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--mar2); outline-offset: 3px; }
+.cuenta { max-width: 100%; }
+
+@media (min-width: 900px) {
+  .wrap { max-width: 900px; padding: 32px 24px 120px; }
+  .papel { padding: 28px 28px; }
+}
+
+@media (max-width: 600px) {
+  body { background-attachment: scroll; }
+  .wrap {
+    padding: 18px max(14px, env(safe-area-inset-right))
+      calc(82px + env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+  }
+  .cabecera { margin-bottom: 16px; }
+  h1 { font-size: clamp(2.6rem, 14vw, 4rem); }
+  h2 { font-size: clamp(1.35rem, 6vw, 1.7rem); }
+  .ano { font-size: .7rem; letter-spacing: .16em; }
+  .sub { font-size: 1rem; }
+  .cuenta { padding: 7px 12px; font-size: .85rem; }
+  .papel { padding: 18px 14px; border-radius: 15px; }
+  .islas { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .isla-risas { grid-column: auto; width: 100%; }
+  .isla { padding: 12px; gap: 10px; }
+  .isla .ico { font-size: 1.8rem; }
+  .isla .nom { font-size: 1.2rem; }
+  button { padding: 11px 14px; min-height: 44px; }
+  .volver { padding: 0 0 10px; }
+  input[type=text], input[type=password] { font-size: 16px; }
+  .acciones > button { flex: 1 1 130px; }
+  .rank-fila { grid-template-columns: 1.8rem minmax(0, 1fr) auto; gap: 6px; padding: 8px 6px; }
+  .admin-fila { grid-template-columns: minmax(0, 1fr) auto; }
+  .clip { max-height: 55vh; }
+  #clipGaleria { max-height: 55vh; }
+  .sombrero-barra { align-items: flex-start; }
+  .score { font-size: 2.8rem; }
+}
+
+@media (max-width: 360px) {
+  .wrap { padding-left: 10px; padding-right: 10px; }
+  .papel { padding: 14px 10px; }
+  .isla { padding: 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button, .bar, .sombrero.nuevo { transition: none; animation: none; }
+}
