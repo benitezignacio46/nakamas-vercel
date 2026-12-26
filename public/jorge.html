@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Admin · Nakamas</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="olas" aria-hidden="true"><div class="ola ola1"></div><div class="ola ola2"></div></div>
+<main class="wrap">
+
+  <header class="cabecera">
+    <h1>Panel</h1>
+    <p class="sub">Administración de Nakamas</p>
+  </header>
+
+  <section id="login">
+    <div class="papel centro">
+      <h2>Clave de administrador</h2>
+      <form id="loginForm">
+        <input type="password" id="claveInput" placeholder="Clave" autocomplete="current-password" required>
+        <button type="submit">Entrar</button>
+      </form>
+      <p class="note error" id="loginMsg"></p>
+    </div>
+  </section>
+
+  <section id="panel" class="hidden">
+    <div class="papel">
+      <h2>Reiniciar la trivia</h2>
+      <p class="texto">Borra todos los jugadores, puntajes e intentos. Sirve para empezar de cero después de probar. No se puede deshacer.</p>
+      <div class="acciones peligro">
+        <button id="reiniciarBtn">🗑️ Reiniciar todo</button>
+      </div>
+      <p class="note" id="panelMsg"></p>
+    </div>
+
+    <div class="papel ranking-papel">
+      <h2>Jugadores</h2>
+      <div class="ranking" id="lista"></div>
+    </div>
+  </section>
+
+</main>
+<script src="admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,302 @@
+:root {
+  --noche1: #070b22;
+  --noche2: #14235a;
+  --mar: #0d3b66;
+  --mar2: #1a5a8f;
+  --oro: #f2c14e;
+  --oro2: #e0a526;
+  --rojo: #c0392b;
+  --rojo2: #8e2418;
+  --papel: #f3e3bd;
+  --papel2: #e8d29b;
+  --tinta: #3b2412;
+  --tinta2: #6b4a2b;
+  --ok: #2e9e5b;
+  --bad: #c0392b;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--tinta);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background:
+    radial-gradient(1.5px 1.5px at 12% 18%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 28% 8%, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 47% 22%, #ffe9a8 50%, transparent 51%),
+    radial-gradient(1px 1px at 63% 12%, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 78% 26%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 90% 9%, #ffe9a8 50%, transparent 51%),
+    radial-gradient(1px 1px at 8% 40%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 55% 40%, #fff 50%, transparent 51%),
+    linear-gradient(180deg, var(--noche1) 0%, var(--noche2) 55%, var(--mar) 100%);
+  background-attachment: fixed;
+  overflow-x: hidden;
+}
+
+#fuegos {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Olas animadas abajo */
+.olas { position: fixed; left: 0; right: 0; bottom: 0; height: 90px; pointer-events: none; z-index: 0; overflow: hidden; }
+.ola {
+  position: absolute;
+  left: 0;
+  width: 200%;
+  height: 100%;
+  background-repeat: repeat-x;
+  background-size: 50% 100%;
+}
+.ola1 {
+  bottom: -10px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 90' preserveAspectRatio='none'%3E%3Cpath d='M0 45 Q50 15 100 45 T200 45 T300 45 T400 45 V90 H0Z' fill='%231a5a8f' fill-opacity='.55'/%3E%3C/svg%3E");
+  animation: olas 14s linear infinite;
+}
+.ola2 {
+  bottom: -22px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 90' preserveAspectRatio='none'%3E%3Cpath d='M0 50 Q50 20 100 50 T200 50 T300 50 T400 50 V90 H0Z' fill='%230d3b66' fill-opacity='.9'/%3E%3C/svg%3E");
+  animation: olas 9s linear infinite reverse;
+}
+@keyframes olas { to { transform: translateX(-50%); } }
+
+.wrap {
+  position: relative;
+  z-index: 1;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 24px 16px 120px;
+}
+
+/* Cabecera */
+.cabecera { text-align: center; color: #fff; margin-bottom: 20px; }
+.ano { color: var(--oro); letter-spacing: .25em; text-transform: uppercase; font-size: .8rem; font-weight: 700; }
+h1 {
+  font-family: "Pirata One", Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  font-size: clamp(3.2rem, 14vw, 5.5rem);
+  line-height: 1;
+  margin: 6px 0 4px;
+  color: var(--oro);
+  text-shadow: 0 3px 0 var(--rojo2), 0 0 28px rgba(242, 193, 78, .55);
+}
+.sub { margin: 0; color: #dbe6ff; font-size: 1.05rem; }
+.cuenta {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 8px 16px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, .09);
+  border: 1px solid rgba(242, 193, 78, .5);
+  color: var(--oro);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Papel / pergamino */
+.papel {
+  position: relative;
+  background:
+    radial-gradient(circle at 20% 15%, rgba(255, 255, 255, .35), transparent 45%),
+    linear-gradient(160deg, var(--papel) 0%, var(--papel2) 100%);
+  border: 3px solid #8a5a2b;
+  border-radius: 18px;
+  padding: 24px 20px;
+  box-shadow: 0 0 0 3px #3b2412, 0 14px 40px rgba(0, 0, 0, .55);
+}
+.centro { text-align: center; }
+
+h2 {
+  font-family: "Pirata One", Georgia, serif;
+  font-weight: 400;
+  font-size: 1.7rem;
+  margin: 0 0 8px;
+  color: var(--rojo2);
+  line-height: 1.2;
+}
+.texto { color: var(--tinta2); line-height: 1.5; margin: 0 0 16px; }
+.hidden { display: none !important; }
+.emoji { font-size: 3.2rem; }
+
+/* Botones */
+button {
+  font: inherit;
+  cursor: pointer;
+  border: 0;
+  border-radius: 12px;
+  padding: 12px 20px;
+  color: #fff;
+  font-weight: 700;
+  background: linear-gradient(180deg, var(--rojo), var(--rojo2));
+  box-shadow: 0 3px 0 #5b130b;
+  transition: transform .12s, filter .12s;
+}
+button:hover { transform: translateY(-2px); filter: brightness(1.08); }
+button:active { transform: translateY(1px); }
+button:disabled { opacity: .5; cursor: default; transform: none; }
+button.secundario { background: linear-gradient(180deg, #8a5a2b, #5e3a17); box-shadow: 0 3px 0 #331e0b; }
+.volver { background: none; box-shadow: none; color: var(--tinta2); padding: 0 0 10px; font-size: .9rem; }
+.volver:hover { color: var(--rojo2); transform: none; filter: none; }
+
+/* Islas */
+.islas { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.isla {
+  text-align: left;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 16px;
+  color: var(--tinta);
+  background: rgba(255, 255, 255, .45);
+  border: 2px dashed #8a5a2b;
+  box-shadow: none;
+}
+.isla-risas { grid-column: 1 / -1; width: calc((100% - 12px) / 2); justify-self: center; }
+.isla:hover { background: rgba(255, 255, 255, .75); border-color: var(--rojo); }
+.isla .ico { font-size: 2.2rem; line-height: 1; }
+.isla .nom { font-family: "Pirata One", Georgia, serif; font-size: 1.35rem; color: var(--rojo2); }
+.isla .desc { font-size: .88rem; color: var(--tinta2); margin: 2px 0 8px; font-weight: 500; }
+.chip {
+  display: inline-block;
+  margin: 2px 4px 0 0;
+  padding: 2px 9px;
+  border-radius: 99px;
+  font-size: .72rem;
+  font-weight: 700;
+  background: rgba(59, 36, 18, .12);
+  color: var(--tinta);
+}
+.chip.ok { background: rgba(46, 158, 91, .2); color: #1c6a3b; }
+.chip.oro { background: rgba(242, 193, 78, .5); color: #6b4a00; }
+
+/* Quiz */
+.isla-titulo { font-weight: 800; color: var(--tinta2); text-transform: uppercase; letter-spacing: .08em; font-size: .78rem; margin-bottom: 8px; }
+.progress { height: 10px; background: rgba(59, 36, 18, .2); border-radius: 99px; overflow: hidden; margin-bottom: 6px; }
+.bar { height: 100%; width: 0; background: linear-gradient(90deg, var(--oro2), var(--rojo)); transition: width .3s; }
+.counter { font-size: .85rem; color: var(--tinta2); margin-bottom: 14px; }
+
+.clip { width: 100%; max-height: 260px; margin: 0 0 16px; border-radius: 12px; background: #000; border: 2px solid #3b2412; }
+
+.options { display: grid; gap: 10px; }
+.opt {
+  text-align: left;
+  background: rgba(255, 255, 255, .55);
+  color: var(--tinta);
+  border: 2px solid #8a5a2b;
+  box-shadow: none;
+  font-weight: 600;
+}
+.opt:hover { background: #fff; border-color: var(--rojo); }
+.opt.correct { background: rgba(46, 158, 91, .3); border-color: var(--ok); }
+.opt.wrong { background: rgba(192, 57, 43, .25); border-color: var(--bad); }
+
+/* Resultado */
+.score { font-family: "Pirata One", Georgia, serif; font-size: 3.6rem; color: var(--rojo2); line-height: 1.1; }
+.level { font-size: 1.15rem; font-weight: 800; margin-bottom: 8px; }
+
+.tesoro {
+  margin: 16px 0;
+  padding: 16px;
+  border: 3px double #b9851a;
+  border-radius: 14px;
+  background: rgba(242, 193, 78, .3);
+}
+.tesoro p { margin: 0 0 10px; color: var(--tinta); }
+
+input[type=text] {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: 2px solid #8a5a2b;
+  background: #fff9e8;
+  color: var(--tinta);
+  font: inherit;
+  margin: 0 0 10px;
+}
+.note { font-size: .82rem; margin: 10px 0 0 !important; }
+.acciones { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 8px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ola { animation: none; }
+}
+
+@media (max-width: 570px) {
+  .isla-risas { grid-column: auto; width: 100%; }
+}
+
+/* ===== Jugador, entrada y tabla de posiciones ===== */
+.jugador { font-size: .85rem; color: var(--tinta2); margin-bottom: 10px; }
+.jugador b { color: var(--rojo2); }
+.error { color: var(--bad); font-weight: 600; min-height: 1em; }
+.ranking-papel { margin-top: 18px; }
+.posicion { font-weight: 700; color: var(--rojo2); min-height: 1em; margin: 0 0 12px; }
+
+.ranking { display: grid; gap: 6px; }
+.rank-vacio { color: var(--tinta2); text-align: center; margin: 6px 0; }
+.rank-fila {
+  display: grid;
+  grid-template-columns: 2.4rem 1fr auto;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, .4);
+  border: 2px solid transparent;
+}
+.rank-fila.top1 { background: rgba(242, 193, 78, .55); }
+.rank-fila.top2 { background: rgba(200, 205, 214, .55); }
+.rank-fila.top3 { background: rgba(205, 140, 90, .4); }
+.rank-fila.yo { border-color: var(--rojo); }
+.rank-pos { font-family: "Pirata One", Georgia, serif; font-size: 1.3rem; text-align: center; color: var(--rojo2); }
+.rank-nom { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rank-det { font-size: .75rem; color: var(--tinta2); font-weight: 500; }
+.rank-pts { font-family: "Pirata One", Georgia, serif; font-size: 1.4rem; color: var(--rojo2); text-align: right; line-height: 1; }
+.rank-pts small { display: block; font-family: system-ui, sans-serif; font-size: .65rem; color: var(--tinta2); }
+.rank-sep { text-align: center; color: var(--tinta2); letter-spacing: .3em; }
+
+.isla:disabled { opacity: .6; cursor: not-allowed; transform: none; filter: grayscale(.4); }
+#entradaForm { max-width: 320px; margin: 0 auto; }
+
+/* ===== Panel admin ===== */
+.admin-fila { grid-template-columns: 1fr auto; }
+button.chico { padding: 7px 14px; font-size: .85rem; }
+.peligro button { background: linear-gradient(180deg, #d63a2a, #8e1a10); }
+
+/* ===== Progreso total (25% por isla) y rol ===== */
+.progreso { margin: 4px 0 16px; }
+.progreso-top { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: .9rem; margin-bottom: 6px; color: var(--tinta); }
+.progreso-top span { color: var(--tinta2); font-size: .8rem; }
+.progreso-barra { position: relative; }
+.progreso-barra .progress { margin-bottom: 0; height: 14px; }
+.meta-linea { position: absolute; top: -3px; bottom: -3px; width: 3px; background: var(--rojo2); border-radius: 2px; transform: translateX(-1px); }
+
+/* ===== Galería de clips (isla de solo ver) ===== */
+.clip-contador { font-size: .85rem; color: var(--tinta2); margin-bottom: 2px; }
+.clip-titulo { font-family: "Pirata One", Georgia, serif; font-size: 1.5rem; color: var(--rojo2); margin-bottom: 4px; line-height: 1.2; }
+.clip-escenario { position: relative; margin-top: 46px; }
+#clipGaleria { max-height: 420px; margin-bottom: 0; }
+
+/* Montón de sombreros sobre el borde de arriba del clip */
+.sombreros { position: absolute; left: 0; right: 0; bottom: 100%; height: 0; pointer-events: none; z-index: 3; }
+.sombrero {
+  position: absolute;
+  left: var(--x);
+  bottom: var(--y);
+  font-size: 30px;
+  line-height: 1;
+  transform: rotate(var(--rot));
+  filter: drop-shadow(0 2px 1px rgba(0, 0, 0, .35));
+}
+.sombrero.nuevo { animation: pop-sombrero .28s ease-out; }
+@keyframes pop-sombrero { from { transform: rotate(var(--rot)) scale(2); opacity: 0; } to { transform: rotate(var(--rot)) scale(1); opacity: 1; } }
+
+.sombrero-barra { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin: 14px 0 6px; }
+.sombrero-btn { background: linear-gradient(180deg, var(--oro), var(--oro2)); color: #4a2f00; box-shadow: 0 3px 0 #8a5d00; }
+.sombrero-total { font-size: .85rem; color: var(--tinta2); font-weight: 600; }

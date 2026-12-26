@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nakamas · Trivia de Sara_Lynx</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pirata+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<canvas id="fuegos" aria-hidden="true"></canvas>
+<div class="olas" aria-hidden="true"><div class="ola ola1"></div><div class="ola ola2"></div></div>
+
+<main class="wrap">
+
+  <header class="cabecera">
+    <div class="ano">✦ Año Nuevo 2027 ✦</div>
+    <h1>Nakamas</h1>
+    <p class="sub">La gran trivia de Sara_Lynx</p>
+    <div class="cuenta" id="cuenta"></div>
+  </header>
+
+  <!-- Entrada: elegir nombre -->
+  <section id="entrada" class="hidden">
+    <div class="papel centro">
+      <div class="emoji">🏴‍☠️</div>
+      <h2>¿Cómo te llamás, pirata?</h2>
+      <p class="texto">Elegí el nombre con el que vas a aparecer en la tabla de posiciones.</p>
+      <form id="entradaForm" autocomplete="off">
+        <input type="text" id="nombreInput" maxlength="20" placeholder="Tu nombre de tripulante" required>
+        <button type="submit" id="entrarBtn">Subir a bordo</button>
+      </form>
+      <p class="note error" id="entradaMsg"></p>
+    </div>
+  </section>
+
+  <!-- Mapa: elegir isla + tabla de posiciones -->
+  <section id="mapa" class="hidden">
+    <div class="papel">
+      <div class="jugador" id="jugadorInfo"></div>
+
+      <div class="progreso" id="progresoBox">
+        <div class="progreso-top"><b id="progresoTxt"></b><span id="progresoMeta"></span></div>
+        <div class="progreso-barra">
+          <div class="progress"><div class="bar" id="progresoBar"></div></div>
+          <div class="meta-linea" id="metaLinea" title="Meta para el rol"></div>
+        </div>
+      </div>
+
+      <div class="tesoro hidden" id="rolBox">
+        <p><b>🏅 ¡Ganaste el rol <span id="rolNombre"></span>!</b></p>
+        <p>En seguida se te dará el rol. 📸 ¡Pasá captura de esta pantalla!</p>
+      </div>
+
+      <h2>Elegí tu isla</h2>
+      <p class="texto">Cada isla es una categoría. Respondé las que quieras, en el orden que quieras. Cada acierto suma un punto en la tabla de posiciones.</p>
+      <p class="note error" id="avisoMapa"></p>
+      <div class="islas" id="islas"></div>
+    </div>
+
+    <div class="papel ranking-papel">
+      <h2>🏆 Tabla de posiciones</h2>
+      <div class="ranking" id="ranking"></div>
+    </div>
+  </section>
+
+  <!-- Preguntas -->
+  <section id="quiz" class="hidden">
+    <div class="papel">
+      <button id="quizMapaBtn" class="volver" type="button">← Volver al mapa</button>
+      <div class="isla-titulo" id="islaTitulo"></div>
+      <div class="progress"><div class="bar" id="bar"></div></div>
+      <div class="counter" id="counter"></div>
+      <h2 id="question"></h2>
+      <video id="clip" class="clip hidden" controls playsinline preload="metadata"></video>
+      <div class="options" id="options"></div>
+      <p class="note error" id="quizMsg"></p>
+    </div>
+  </section>
+
+  <!-- Resultado -->
+  <!-- Galería de clips (isla de solo ver): un clip por vez -->
+  <section id="galeria" class="hidden">
+    <div class="papel">
+      <button class="volver" id="galeriaVolver">← Volver al mapa</button>
+      <div class="isla-titulo" id="galeriaTitulo"></div>
+      <p class="texto">Sin preguntas ni puntaje: mirá los clips y ponele sombreros 👒 a los que más te hagan reír.</p>
+      <p class="note" id="galeriaMsg"></p>
+
+      <div id="galeriaCuerpo">
+        <div class="clip-contador" id="clipContador"></div>
+        <div class="clip-titulo" id="clipTitulo"></div>
+
+        <div class="clip-escenario">
+          <div class="sombreros" id="sombreros" aria-hidden="true"></div>
+          <video id="clipGaleria" class="clip" controls playsinline preload="metadata"></video>
+        </div>
+
+        <div class="sombrero-barra">
+          <button id="sombreroBtn" class="sombrero-btn"></button>
+          <div class="sombrero-total" id="sombreroTotal"></div>
+        </div>
+
+        <div class="acciones">
+          <button id="anteriorBtn" class="secundario">← Anterior</button>
+          <button id="siguienteBtn">Siguiente →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="result" class="hidden">
+    <div class="papel centro">
+      <div class="emoji" id="resEmoji"></div>
+      <div class="score" id="score"></div>
+      <div class="level" id="level"></div>
+      <p class="texto" id="resText"></p>
+      <p class="posicion" id="resTotal"></p>
+      <p class="posicion" id="resPosicion"></p>
+
+      <div class="acciones">
+        <button id="retryBtn" class="secundario hidden">Reintentar isla</button>
+        <button id="mapaBtn">Volver al mapa</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script src="fuegos.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
