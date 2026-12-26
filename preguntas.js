@@ -304,7 +304,7 @@ module.exports = [
 {
   categoria: "Clips",
   q: "¿De qué juego es este susto?",
-  video: "clips/sustos/Can I Come io.mp4",
+  video: "clips/sustos/Can_I_Come_io.mp4",
   opciones: ["Can I Come io", "Resident Evil", "Outlast", "Lethal Company"],
   correcta: 0, // → Can I Come io
 },
@@ -336,7 +336,7 @@ module.exports = [
 {
   categoria: "Clips",
   q: "¿De qué juego es este susto?",
-  video: "clips/sustos/Silent Still1.mp4",
+  video: "clips/sustos/Silent_Still1.mp4",
   opciones: ["Silent Hill", "Silent Still", "Layers of Fear", "Little Nightmares"],
   correcta: 1, // → Silent Still
 },
@@ -344,7 +344,7 @@ module.exports = [
 {
   categoria: "Clips",
   q: "¿De qué juego es este momento?",
-  video: "clips/sustos/Silent Still2.mp4",
+  video: "clips/sustos/Silent_Still2.mp4",
   opciones: ["Silent Still", "Alan Wake", "Outlast", "The Mortuary Assistant"],
   correcta: 0, // → Silent Still
 },
