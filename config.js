@@ -12,8 +12,8 @@ module.exports = {
   // Dirección donde están los videos (GitHub Pages), terminada en "/". Si queda vacío, se usan los de public/clips/.
   // Las rutas de preguntas.js ("clips/sustos/x.mp4") se buscan acá como "sustos/x.mp4".
   clipsBase: "https://benitezignacio46.github.io/nakamas-clips/",
-  maxSombreros: 60,            // máximo de sombreros 👒 que cada persona puede ponerle a cada clip
-  rankingTop: 20,              // cuántas personas se muestran en la tabla de posiciones
+  maxSombreros: 120,            // máximo de sombreros 👒 que cada persona puede ponerle a cada clip
+  rankingTop: 30,              // cuántas personas se muestran en la tabla de posiciones
   limiteSolicitudesPorMinuto: 120, // freno básico contra abuso, por IP
   fechaAnoNuevo: "2027-01-01T00:00:00-03:00", // cuenta regresiva (hora de Argentina)
 

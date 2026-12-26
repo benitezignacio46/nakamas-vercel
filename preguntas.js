@@ -300,7 +300,7 @@ module.exports = [
   categoria: "Clips",
   q: "¿De qué juego es este susto?",
   video: "clips/sustos/Paroxysm1.mp4",
-  opciones: ["[REC] Paroxysm", "The Backrooms 1998", "Paranormal Tales", "Don't Scream"],
+  opciones: ["Paroxysm", "The Backrooms 1998", "Paranormal Tales", "Don't Scream"],
   correcta: 0, // → [REC] Paroxysm
 },
 
