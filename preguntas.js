@@ -233,7 +233,7 @@ module.exports = [
     categoria: "Comunidad",
     q: "¿Quién siempre suele tirar comentarios inesperados?",
     opciones: ["Senna", "TheVar", "Mind", "Clari"],
-    correcta: 1, // → TheVar  · ejemplo
+    correcta: 1, // → TheVar  
   },
 
   {
@@ -293,8 +293,8 @@ module.exports = [
   categoria: "Clips",
   q: "¿De qué juego es este momento?",
   video: "clips/sustos/Madison.mp4",
-  opciones: ["Dead by Daylight", "MADiSON", "Little Nightmares", "Content Warning"],
-  correcta: 1, // → MADiSON
+  opciones: ["Dead by Daylight", "MADISON", "Little Nightmares", "Content Warning"],
+  correcta: 1, // → MADISON
 },
 
 {
@@ -317,7 +317,7 @@ module.exports = [
   categoria: "Clips",
   q: "¿De qué juego es este susto?",
   video: "clips/sustos/Silent_Still1.mp4",
-  opciones: ["Suite 776", "Silent Still", "Luto", "Locked Up"],
+  opciones: ["Suite 776", "Silent Still", "Silent Hill", "Locked Up"],
   correcta: 1, // → Silent Still
 },
 
