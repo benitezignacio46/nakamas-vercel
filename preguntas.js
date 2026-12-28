@@ -32,7 +32,7 @@ module.exports = [
 
   {
     categoria: "Sara",
-    q: "¿Cual es el streamer que la motivo a empezar?",
+    q: "¿Cuál es el streamer que la motivo a empezar?",
     opciones: ["SantyPa10", "Robleis", "DR4KU", "Rubius"],
     correcta: 0, // → SantyPa10
   },
@@ -67,7 +67,7 @@ module.exports = [
 
   {
     categoria: "Sara",
-    q: "¿Cual es el dulce favorito de Sara?",
+    q: "¿Cuál es el dulce favorito de Sara?",
     opciones: ["Butter Toffes", "Pico Dulce", "Mogul", "Tita"],
     correcta: 0, // → Butter Toffes
   },
@@ -93,13 +93,14 @@ module.exports = [
     correcta: 0, // → Jugar todo el día  
   },
 
-////
-// {
-//    categoria: "Sara",
-//    q: "¿Qué comida podría comer Sara todos los días?",
-//    opciones: ["Pizza", "Milanesa con papas", "Fideos", "Hamburguesas"],
-//    correcta: 1, // → Milanesa con papas  
-// },
+
+  {
+    categoria: "Sara",
+    q: "¿Cuál es el nombre de Sara?",
+    opciones: ["Natalia", "Natalie", "Nathalie", "Natali"],
+    correcta: 1, // → Natalie
+  },
+
 ////
 //  {
 //    categoria: "Sara",
