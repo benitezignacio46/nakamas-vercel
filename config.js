@@ -5,7 +5,7 @@ module.exports = {
   preguntasPorIsla: 5,         // máximo de preguntas por ronda (si la isla tiene menos, usa todas)
   // Progreso total: cada isla principal vale lo mismo (con 4 islas, 25% cada una).
   // Una isla aporta (aciertos / preguntas de esa isla) x 25%. Las islas "bonus" no cuentan.
-  porcentajeParaRol: 85,       // hay que SUPERAR este porcentaje total (mayor a 85%) para ganar el rol
+  porcentajeParaRol: 70,       // hay que SUPERAR este porcentaje total (mayor a 70%) para ganar el rol
   rol: "Temporada2026",            // nombre del rol de Discord que se gana
   intentosPorIsla: 1,          // cuántas veces puede jugar cada persona cada isla (1 = una sola oportunidad)
   claveAdmin: "",              // en Vercel la clave va en la variable de entorno ADMIN_KEY (no la escribas acá)
