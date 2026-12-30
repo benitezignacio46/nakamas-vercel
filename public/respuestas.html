@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Respuestas · Nakamas</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .filtros { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  .filtros select, .filtros input { flex: 1 1 140px; min-width: 0; padding: 10px; font: inherit; border-radius: 10px; border: 2px solid #8a5a2b; background: #fff8; }
+  .pestanas { display: flex; gap: 8px; margin-bottom: 14px; }
+  .pestanas button { flex: 1; }
+  .pestanas button.off { filter: grayscale(.7) opacity(.7); }
+  .resp { border-top: 1px dashed #8a5a2b66; padding: 10px 0; }
+  .resp .p { font-weight: 700; margin-bottom: 4px; overflow-wrap: anywhere; }
+  .resp .v { font-size: .8rem; opacity: .7; }
+  .ok { color: #2e7d32; font-weight: 700; }
+  .mal { color: #b3261e; font-weight: 700; }
+  .barra { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; font-size: .9rem; margin: 3px 0; }
+  .barra .fondo { grid-column: 1 / -1; height: 6px; background: #0002; border-radius: 4px; overflow: hidden; }
+  .barra .fondo i { display: block; height: 100%; background: #c0392b; }
+  .barra.bien .fondo i { background: #2e7d32; }
+  .quien { font-size: .8rem; opacity: .75; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<div class="olas" aria-hidden="true"><div class="ola ola1"></div><div class="ola ola2"></div></div>
+<main class="wrap">
+  <header class="cabecera">
+    <h1>Respuestas</h1>
+    <p class="sub">Qué eligió cada persona</p>
+  </header>
+
+  <section id="login">
+    <div class="papel centro">
+      <h2>Clave de administrador</h2>
+      <form id="loginForm">
+        <input type="password" id="claveInput" placeholder="Clave" autocomplete="current-password" required>
+        <button type="submit">Entrar</button>
+      </form>
+      <p class="note" id="loginMsg"></p>
+    </div>
+  </section>
+
+  <section id="panel" class="hidden">
+    <div class="papel">
+      <a class="volver" href="jorge.html">← Panel</a>
+      <div class="pestanas">
+        <button id="tabJugador">Por jugador</button>
+        <button id="tabPregunta" class="off">Por pregunta</button>
+      </div>
+      <div class="filtros">
+        <select id="selJugador"></select>
+        <select id="selIsla"></select>
+        <input type="search" id="buscar" placeholder="Buscar pregunta…">
+      </div>
+      <p class="note" id="msg"></p>
+      <div id="lista"></div>
+    </div>
+  </section>
+</main>
+<script src="respuestas.js"></script>
+</body>
+</html>

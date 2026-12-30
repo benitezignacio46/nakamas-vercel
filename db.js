@@ -48,6 +48,19 @@ function iniciar() {
          cantidad   INTEGER NOT NULL DEFAULT 0,
          PRIMARY KEY (jugador_id, clip)
        )`,
+      // Qué respondió cada persona en cada pregunta (solo lo ve el panel admin)
+      `CREATE TABLE IF NOT EXISTS respuestas_log (
+         id         INTEGER PRIMARY KEY AUTOINCREMENT,
+         jugador_id INTEGER NOT NULL,
+         isla       TEXT NOT NULL,
+         pregunta   TEXT NOT NULL,
+         video      TEXT,
+         elegida    TEXT NOT NULL,
+         correcta   TEXT NOT NULL,
+         acierto    INTEGER NOT NULL,
+         fecha      INTEGER NOT NULL
+       )`,
+      `CREATE INDEX IF NOT EXISTS idx_log_jugador ON respuestas_log (jugador_id)`,
       `CREATE TABLE IF NOT EXISTS roles (
          jugador_id INTEGER PRIMARY KEY REFERENCES jugadores(id),
          discord    TEXT,
