@@ -21,6 +21,14 @@
   .barra .fondo { grid-column: 1 / -1; height: 6px; background: #0002; border-radius: 4px; overflow: hidden; }
   .barra .fondo i { display: block; height: 100%; background: #c0392b; }
   .barra.bien .fondo i { background: #2e7d32; }
+  details.jug { border: 2px solid #8a5a2b; border-radius: 12px; background: #fff6; margin-bottom: 8px; padding: 0 12px; }
+  details.jug summary { display: flex; justify-content: space-between; gap: 8px; padding: 14px 0; cursor: pointer; font-weight: 700; list-style: none; min-height: 44px; align-items: center; }
+  details.jug summary::-webkit-details-marker { display: none; }
+  details.jug summary::before { content: "▸"; margin-right: 8px; }
+  details.jug[open] summary::before { content: "▾"; }
+  details.jug .jn { flex: 1; overflow-wrap: anywhere; }
+  details.jug .jc { white-space: nowrap; opacity: .8; }
+  details.jug .resp:first-of-type { border-top: 1px solid #8a5a2b66; }
   .quien { font-size: .8rem; opacity: .75; overflow-wrap: anywhere; }
 </style>
 </head>
@@ -51,7 +59,6 @@
         <button id="tabPregunta" class="off">Por pregunta</button>
       </div>
       <div class="filtros">
-        <select id="selJugador"></select>
         <select id="selIsla"></select>
         <input type="search" id="buscar" placeholder="Buscar pregunta…">
       </div>
