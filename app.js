@@ -123,7 +123,7 @@ function progresoDesdeFilas(filas, rolReclamado) {
   return {
     porcentaje: redondear(porcentaje),
     porcentajeParaRol: CONFIG.porcentajeParaRol,
-    ganoRol: porcentaje - CONFIG.porcentajeParaRol > 1e-9, // estrictamente mayor
+    ganoRol: porcentaje - CONFIG.porcentajeParaRol >= -1e-9, // llegar al porcentaje alcanza (>=); el 1e-9 evita errores de redondeo
     rolReclamado: !!rolReclamado,
     porIsla
   };
@@ -289,6 +289,14 @@ app.post("/api/ronda", auth, async (req, res) => {
 });
 
 /* ---- Responder una pregunta ---- */
+// Guarda qué eligió la persona (para que vos lo veas en /respuestas.html). Si falla, el juego sigue igual.
+async function registrarRespuesta(jugadorId, isla, p, opcion, acierto) {
+  try {
+    await run(`INSERT INTO respuestas_log (jugador_id, isla, pregunta, video, elegida, correcta, acierto, fecha) VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+      [jugadorId, isla, p.q, p.video || null, p.opciones[opcion], p.opciones[p.correcta], acierto ? 1 : 0, ahora()]);
+  } catch (e) { console.error("[log respuestas]", e.message); }
+}
+
 app.post("/api/responder", auth, async (req, res) => {
   const fila = typeof req.body.rondaId === "string"
     ? await uno("SELECT * FROM rondas WHERE id = ? AND jugador_id = ? AND creada >= ?", [req.body.rondaId, req.jugador.id, ahora() - VIDA_RONDA])
@@ -315,6 +323,7 @@ app.post("/api/responder", auth, async (req, res) => {
     const r = await run("UPDATE rondas SET respuestas = ?, aciertos = ? WHERE id = ? AND respuestas = ?",
       [JSON.stringify(respuestas), aciertos, fila.id, fila.respuestas]);
     if (r.rowsAffected !== 1) return res.status(409).json({ error: "Ya respondiste esa pregunta." });
+    await registrarRespuesta(req.jugador.id, fila.isla, preguntas[pregunta], opcion, acierto);
   } else {
     const total = preguntas.length;
     const ts = ahora();
@@ -335,6 +344,7 @@ app.post("/api/responder", auth, async (req, res) => {
     ], "write");
     if (guardado.rowsAffected !== 1) return res.status(409).json({ error: "Ya respondiste esa pregunta." });
     salida.terminada = true;
+    await registrarRespuesta(req.jugador.id, fila.isla, preguntas[pregunta], opcion, acierto);
     salida.resultado = { aciertos, total, progreso: await calcularProgreso(req.jugador.id) };
   }
   res.json(salida);
@@ -348,7 +358,7 @@ app.post("/api/reclamar", auth, async (req, res) => {
   }
   const progreso = await calcularProgreso(req.jugador.id);
   if (!progreso.ganoRol) {
-    return res.status(403).json({ error: `Todavía no superaste el ${CONFIG.porcentajeParaRol}% para ganar el rol ${CONFIG.rol}.` });
+    return res.status(403).json({ error: `Todavía no llegaste al ${CONFIG.porcentajeParaRol}% para ganar el rol ${CONFIG.rol}.` });
   }
   const marca = await run("INSERT INTO roles (jugador_id, discord, fecha) VALUES (?, ?, ?) ON CONFLICT(jugador_id) DO NOTHING",
     [req.jugador.id, discord, ahora()]);
@@ -425,9 +435,17 @@ app.get("/api/admin/jugadores", adminAuth, async (req, res) => {
 });
 
 // Borra TODO: jugadores, puntajes e intentos. Para empezar de cero después de probar.
+// Todas las respuestas, de la más nueva a la más vieja (hasta 5000)
+app.get("/api/admin/respuestas", adminAuth, async (req, res) => {
+  const filas = await todos(`SELECT l.id, j.nombre, l.isla, l.pregunta, l.video, l.elegida, l.correcta, l.acierto, l.fecha
+                             FROM respuestas_log l JOIN jugadores j ON j.id = l.jugador_id
+                             ORDER BY l.id DESC LIMIT 5000`);
+  res.json({ respuestas: filas });
+});
+
 app.post("/api/admin/reiniciar", adminAuth, async (req, res) => {
   await db.batch([
-    "DELETE FROM rondas", "DELETE FROM sombreros", "DELETE FROM roles", "DELETE FROM resultados", "DELETE FROM jugadores"
+    "DELETE FROM rondas", "DELETE FROM sombreros", "DELETE FROM respuestas_log", "DELETE FROM roles", "DELETE FROM resultados", "DELETE FROM jugadores"
   ], "write");
   console.log("[admin] Se reinició toda la trivia.");
   res.json({ ok: true });
@@ -439,6 +457,7 @@ app.delete("/api/admin/jugador/:nombre", adminAuth, async (req, res) => {
   await db.batch([
     { sql: "DELETE FROM rondas WHERE jugador_id = ?", args: [j.id] },
     { sql: "DELETE FROM sombreros WHERE jugador_id = ?", args: [j.id] },
+    { sql: "DELETE FROM respuestas_log WHERE jugador_id = ?", args: [j.id] },
     { sql: "DELETE FROM roles WHERE jugador_id = ?", args: [j.id] },
     { sql: "DELETE FROM resultados WHERE jugador_id = ?", args: [j.id] },
     { sql: "DELETE FROM jugadores WHERE id = ?", args: [j.id] }

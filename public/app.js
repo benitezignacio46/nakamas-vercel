@@ -189,7 +189,7 @@ function renderProgreso() {
   $("metaLinea").style.left = p.porcentajeParaRol + "%";
   $("progresoMeta").textContent = p.ganoRol
       ? `🏅 ¡Ganaste el rol ${info.rol}!`
-      : `Superá el ${p.porcentajeParaRol}% para ganar el rol ${info.rol}`;
+      : `Llegá al ${p.porcentajeParaRol}% para ganar el rol ${info.rol}`;
   $("rolNombre").textContent = info.rol;
   $("rolBox").classList.toggle("hidden", !p.ganoRol);
 }
@@ -453,7 +453,7 @@ async function terminar() {
   if (aporte) texto += ` Esta isla aporta ${pct(aporte.aporte)}% de un máximo de ${pct(aporte.maximo)}%.`;
   if (progreso.ganoRol) texto += ` ¡Felicidades! Ganaste el rol ${info.rol}. En seguida se te dará, pasá captura del mapa.`;
   $("resText").textContent = texto;
-  $("resTotal").textContent = `Progreso total: ${pct(progreso.porcentaje)}%` + (progreso.ganoRol ? "" : ` (necesitás superar el ${progreso.porcentajeParaRol}% para el rol ${info.rol})`);
+  $("resTotal").textContent = `Progreso total: ${pct(progreso.porcentaje)}%` + (progreso.ganoRol ? "" : ` (necesitás llegar al ${progreso.porcentajeParaRol}% para el rol ${info.rol})`);
 
   $("resPosicion").textContent = "";
   $("retryBtn").classList.add("hidden");
